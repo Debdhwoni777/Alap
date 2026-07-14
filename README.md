@@ -216,22 +216,42 @@ If you have ideas, improvements, or bug fixes, feel free to open an issue or sub
 
 ## Debdhwoni Mondal
 
-**Full Stack MERN Developer**
+**Full-Stack Web Developer | MERN Stack Enthusiast**
 
 📍 West Bengal, India 🇮🇳
 
-### Skills
+Passionate about building modern, scalable, and user-friendly web applications. I enjoy creating full-stack projects with clean architecture, responsive UI, and real-time features while continuously learning new technologies.
 
-- MERN Stack
-- React.js
-- Node.js
-- Express.js
-- MongoDB
-- Socket.IO
-- Tailwind CSS
-- REST APIs
+### 💻 Tech Stack
+
+- ⚛️ React.js
+- ⚡ Vite
+- 🎨 Tailwind CSS
+- 🟢 Node.js
+- 🚀 Express.js
+- 🍃 MongoDB
+- 🔌 Socket.IO
+- 🔑 JWT Authentication
+- ☁️ Cloudinary
+- 📦 Zustand
+- 🔄 REST APIs
+- 🛠 Git & GitHub
+
+### 🌱 Currently Learning
+
+- Advanced MERN Architecture
+- System Design
+- Web Security
+- Performance Optimization
+- Docker & Deployment
+
+### 📫 Connect with Me
+
+- **GitHub:** https://github.com/Debdhwoni777
 
 ---
+
+> *"Learning by building real-world projects, one commit at a time."* 🚀
 
 # ⭐ Support
 
