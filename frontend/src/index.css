@@ -1,126 +1,741 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+/* ------------------------------------------------ */
+/*                    GLOBAL                         */
+/* ------------------------------------------------ */
+
 html,
-hody {
+body,
+#root {
   height: 100%;
-  font-family: "DM Sans", serif !important;
+  min-height: 100%;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "DM Sans", sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 @custom-variant dark (&:is(.dark *));
 
+/* ------------------------------------------------ */
+/*                THEME VARIABLES                    */
+/* ------------------------------------------------ */
+
 @theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 3px);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --radius-xl: calc(var(--radius) + 6px);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
+
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
+
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
+
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
+
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+
   --color-destructive: var(--destructive);
+
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
+
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
+
   --color-sidebar-primary: var(--sidebar-primary);
   --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+
   --color-sidebar-accent: var(--sidebar-accent);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
+/* ------------------------------------------------ */
+/*                 LIGHT THEME                       */
+/* ------------------------------------------------ */
+
 :root {
-  --radius: 0.65rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.141 0.005 285.823);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.141 0.005 285.823);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.141 0.005 285.823);
-  --primary: oklch(0.606 0.25 292.717);
-  --primary-foreground: oklch(0.969 0.016 293.756);
-  --secondary: oklch(0.967 0.001 286.375);
-  --secondary-foreground: oklch(0.21 0.006 285.885);
-  --muted: oklch(0.967 0.001 286.375);
-  --muted-foreground: oklch(0.552 0.016 285.938);
-  --accent: oklch(0.967 0.001 286.375);
-  --accent-foreground: oklch(0.21 0.006 285.885);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.92 0.004 286.32);
-  --input: oklch(0.92 0.004 286.32);
-  --ring: oklch(0.606 0.25 292.717);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.141 0.005 285.823);
-  --sidebar-primary: oklch(0.606 0.25 292.717);
-  --sidebar-primary-foreground: oklch(0.969 0.016 293.756);
-  --sidebar-accent: oklch(0.967 0.001 286.375);
-  --sidebar-accent-foreground: oklch(0.21 0.006 285.885);
-  --sidebar-border: oklch(0.92 0.004 286.32);
-  --sidebar-ring: oklch(0.606 0.25 292.717);
+  --radius: 0.95rem;
+
+  --background: #fafafa;
+  --foreground: #18181b;
+
+  --card: #ffffff;
+  --card-foreground: #18181b;
+
+  --popover: #ffffff;
+  --popover-foreground: #18181b;
+
+  /* Alap Brand */
+  --primary: #ea580c;
+  --primary-foreground: #ffffff;
+
+  --secondary: #f4f4f5;
+  --secondary-foreground: #27272a;
+
+  --muted: #f5f5f5;
+  --muted-foreground: #71717a;
+
+  --accent: #fff7ed;
+  --accent-foreground: #c2410c;
+
+  --destructive: #dc2626;
+
+  --border: #e5e7eb;
+  --input: #e5e7eb;
+
+  --ring: #ea580c;
+
+  --chart-1: #ea580c;
+  --chart-2: #10b981;
+  --chart-3: #3b82f6;
+  --chart-4: #8b5cf6;
+  --chart-5: #ef4444;
+
+  /* Sidebar */
+
+  --sidebar: #ffffff;
+  --sidebar-foreground: #18181b;
+
+  --sidebar-primary: #ea580c;
+  --sidebar-primary-foreground: #ffffff;
+
+  --sidebar-accent: #f8fafc;
+  --sidebar-accent-foreground: #18181b;
+
+  --sidebar-border: #ececec;
+  --sidebar-ring: #ea580c;
 }
+
+/* ------------------------------------------------ */
+/*                 DARK THEME                        */
+/* ------------------------------------------------ */
 
 .dark {
-  --background: oklch(0.141 0.005 285.823);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.21 0.006 285.885);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.21 0.006 285.885);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.541 0.281 293.009);
-  --primary-foreground: oklch(0.969 0.016 293.756);
-  --secondary: oklch(0.274 0.006 286.033);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.274 0.006 286.033);
-  --muted-foreground: oklch(0.705 0.015 286.067);
-  --accent: oklch(0.274 0.006 286.033);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.541 0.281 293.009);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.21 0.006 285.885);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.541 0.281 293.009);
-  --sidebar-primary-foreground: oklch(0.969 0.016 293.756);
-  --sidebar-accent: oklch(0.274 0.006 286.033);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.541 0.281 293.009);
+  --background: #09090b;
+  --foreground: #fafafa;
+
+  --card: #18181b;
+  --card-foreground: #fafafa;
+
+  --popover: #18181b;
+  --popover-foreground: #fafafa;
+
+  --primary: #ea580c;
+  --primary-foreground: #ffffff;
+
+  --secondary: #27272a;
+  --secondary-foreground: #fafafa;
+
+  --muted: #1f1f22;
+  --muted-foreground: #a1a1aa;
+
+  --accent: #27272a;
+  --accent-foreground: #fafafa;
+
+  --destructive: #ef4444;
+
+  --border: #2b2b30;
+  --input: #2b2b30;
+
+  --ring: #ea580c;
+
+  --chart-1: #ea580c;
+  --chart-2: #10b981;
+  --chart-3: #3b82f6;
+  --chart-4: #8b5cf6;
+  --chart-5: #ef4444;
+
+  /* Sidebar */
+
+  --sidebar: #111113;
+  --sidebar-foreground: #fafafa;
+
+  --sidebar-primary: #ea580c;
+  --sidebar-primary-foreground: #ffffff;
+
+  --sidebar-accent: #1b1b1f;
+  --sidebar-accent-foreground: #fafafa;
+
+  --sidebar-border: #27272a;
+  --sidebar-ring: #ea580c;
 }
 
-@layer base {
-  * {
-    @apply border-border outline-ring/50;
+/* ------------------------------------------------ */
+/*              GLOBAL UTILITIES                    */
+/* ------------------------------------------------ */
+
+/* Smooth Theme Transition */
+
+*,
+*::before,
+*::after {
+  transition:
+    background-color .18s ease,
+    border-color .18s ease,
+    color .18s ease,
+    box-shadow .18s ease;
+}
+
+/* Better Selection */
+
+::selection {
+  background: rgb(234 88 12 / 20%);
+  color: white;
+}
+
+/* Better Scrollbar */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* Firefox */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+/* Remove Tap Highlight */
+
+button,
+a,
+input,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Better Focus */
+
+button,
+input,
+textarea {
+  outline: none;
+}
+
+/* Images */
+
+img {
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* ------------------------------------------------ */
+/*                GLASS EFFECT                       */
+/* ------------------------------------------------ */
+
+.glass {
+  background: color-mix(in srgb, var(--card) 75%, transparent);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+}
+
+/* ------------------------------------------------ */
+/*               PREMIUM SHADOWS                     */
+/* ------------------------------------------------ */
+
+.shadow-soft {
+  box-shadow:
+    0 2px 8px rgb(0 0 0 / 0.05),
+    0 12px 30px rgb(0 0 0 / 0.06);
+}
+
+.shadow-card {
+  box-shadow:
+    0 8px 30px rgb(0 0 0 / 0.08);
+}
+
+.dark .shadow-card {
+  box-shadow:
+    0 12px 40px rgb(0 0 0 / 0.45);
+}
+
+/* ------------------------------------------------ */
+/*                HOVER EFFECTS                      */
+/* ------------------------------------------------ */
+
+.hover-lift {
+  transition: all .22s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-2px);
+}
+
+.hover-scale {
+  transition: transform .18s ease;
+}
+
+.hover-scale:hover {
+  transform: scale(1.03);
+}
+
+/* ------------------------------------------------ */
+/*                  GRADIENTS                        */
+/* ------------------------------------------------ */
+
+.bg-primary-gradient {
+  background:
+    linear-gradient(
+      135deg,
+      #fb923c,
+      #ea580c
+    );
+}
+
+.bg-dark-gradient {
+  background:
+    linear-gradient(
+      180deg,
+      #18181b,
+      #09090b
+    );
+}
+
+/* ------------------------------------------------ */
+/*                PREMIUM BORDERS                    */
+/* ------------------------------------------------ */
+
+.border-soft {
+  border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+}
+
+/* ------------------------------------------------ */
+/*                 CUSTOM BADGES                     */
+/* ------------------------------------------------ */
+
+.online-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: #22c55e;
+  border: 2px solid var(--card);
+}
+
+.offline-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: #71717a;
+  border: 2px solid var(--card);
+}
+
+/* ------------------------------------------------ */
+/*                 CHAT UTILITIES                    */
+/* ------------------------------------------------ */
+
+.chat-container {
+  max-width: 1050px;
+  margin-inline: auto;
+}
+
+.chat-card {
+  border-radius: var(--radius);
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+
+.chat-hover:hover {
+  background: var(--accent);
+}
+
+/* ------------------------------------------------ */
+/*             MESSAGE BUBBLES                       */
+/* ------------------------------------------------ */
+
+.message-own {
+  background: var(--primary);
+  color: white;
+}
+
+.message-other {
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+
+/* ------------------------------------------------ */
+/*                 INPUT EFFECT                      */
+/* ------------------------------------------------ */
+
+.input-glow:focus-within {
+  border-color: var(--primary);
+  box-shadow:
+    0 0 0 4px rgb(234 88 12 / 10%);
+}
+
+/* ------------------------------------------------ */
+/*              LOADING ANIMATION                    */
+/* ------------------------------------------------ */
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
   }
+
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.float {
+  animation: float 2.5s ease-in-out infinite;
+}
+
+/* ------------------------------------------------ */
+/*               FADE ANIMATION                      */
+/* ------------------------------------------------ */
+
+@keyframes fade-up {
+
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  animation: fade-up .25s ease;
+}
+
+/* ------------------------------------------------ */
+/*                  BASE LAYER                       */
+/* ------------------------------------------------ */
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    @apply border-border outline-ring/50;
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+  }
+
   body {
     @apply bg-background text-foreground;
+
+    margin: 0;
+    padding: 0;
+
+    overflow-x: hidden;
+
+    font-family: "DM Sans", sans-serif;
+
+    font-size: 15px;
+
+    line-height: 1.6;
+
+    letter-spacing: -.01em;
+
+    text-rendering: optimizeLegibility;
+
+    -webkit-font-smoothing: antialiased;
+
+    -moz-osx-font-smoothing: grayscale;
   }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  input,
+  textarea,
+  button,
+  select {
+    font: inherit;
+  }
+
+  h1 {
+    font-size: 2.15rem;
+    font-weight: 700;
+    letter-spacing: -.03em;
+  }
+
+  h2 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: -.03em;
+  }
+
+  h3 {
+    font-size: 1.45rem;
+    font-weight: 600;
+  }
+
+  h4 {
+    font-size: 1.2rem;
+    font-weight: 600;
+  }
+
+  h5 {
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  p {
+    color: var(--muted-foreground);
+  }
+}
+
+/* ------------------------------------------------ */
+/*               LAYOUT HELPERS                      */
+/* ------------------------------------------------ */
+
+.page-container {
+  width: min(1400px, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: 2rem;
+}
+
+.surface {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.surface-hover {
+  transition: .2s ease;
+}
+
+.surface-hover:hover {
+  background: var(--accent);
+}
+
+/* ------------------------------------------------ */
+/*                  CARD HELPERS                     */
+/* ------------------------------------------------ */
+
+.card-premium {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) + 4px);
+  box-shadow:
+      0 2px 8px rgb(0 0 0 / .04),
+      0 16px 40px rgb(0 0 0 / .06);
+}
+
+.dark .card-premium {
+  box-shadow:
+      0 10px 40px rgb(0 0 0 / .35);
+}
+
+/* ------------------------------------------------ */
+/*              BUTTON HELPERS                       */
+/* ------------------------------------------------ */
+
+.btn-premium {
+  transition: .2s ease;
+}
+
+.btn-premium:hover {
+  transform: translateY(-1px);
+}
+
+.btn-premium:active {
+  transform: scale(.98);
+}
+
+/* ------------------------------------------------ */
+/*                 INPUT HELPERS                     */
+/* ------------------------------------------------ */
+
+.input-premium {
+  border-radius: calc(var(--radius) - 2px);
+}
+
+.input-premium:focus {
+  border-color: var(--primary);
+}
+
+/* ------------------------------------------------ */
+/*             CHAT MESSAGE EFFECT                   */
+/* ------------------------------------------------ */
+
+.message-animation {
+  animation: messageIn .18s ease;
+}
+
+@keyframes messageIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ------------------------------------------------ */
+/*                SIDEBAR HELPERS                    */
+/* ------------------------------------------------ */
+
+.sidebar-item {
+  transition: .18s ease;
+  border-radius: 12px;
+}
+
+.sidebar-item:hover {
+  background: var(--sidebar-accent);
+}
+
+.sidebar-item.active {
+  background: var(--primary);
+  color: white;
+}
+
+/* ------------------------------------------------ */
+/*                 CHAT ITEM                         */
+/* ------------------------------------------------ */
+
+.chat-item {
+  transition: .18s ease;
+  border-radius: 14px;
+}
+
+.chat-item:hover {
+  background: var(--accent);
+}
+
+.chat-item.active {
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+}
+
+/* ------------------------------------------------ */
+/*                PREMIUM DIVIDER                    */
+/* ------------------------------------------------ */
+
+.divider {
+  width: 100%;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ------------------------------------------------ */
+/*             PREMIUM BACKGROUND                    */
+/* ------------------------------------------------ */
+
+.bg-premium {
+  background:
+      radial-gradient(circle at top right,
+      rgb(234 88 12 / .07),
+      transparent 35%),
+      radial-gradient(circle at bottom left,
+      rgb(249 115 22 / .05),
+      transparent 30%),
+      var(--background);
+}
+
+/* ------------------------------------------------ */
+/*             MOBILE IMPROVEMENTS                   */
+/* ------------------------------------------------ */
+
+@media (max-width:768px) {
+
+  h1 {
+    font-size: 1.75rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  .page-container {
+    width: calc(100% - 1rem);
+  }
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.dark .glass {
+  background: rgba(15, 15, 15, 0.45);
+}
+
+.glass-card {
+  background: rgba(255,255,255,.06);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255,255,255,.08);
+  box-shadow: 0 10px 40px rgba(0,0,0,.25);
 }
