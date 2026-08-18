@@ -22,7 +22,9 @@ const ChatListItem = ({ chat, currentUserId, onClick }) => {
     }
 
     if (lastMessage.image) {
-      return "📷 Photo";
+      return isGroup && lastMessage.sender
+        ? `${lastMessage.sender._id === currentUserId ? "You" : lastMessage.sender.name}: 🔒 Photo`
+        : "🔒 Encrypted photo";
     }
 
     if (isGroup && lastMessage.sender) {
@@ -30,10 +32,10 @@ const ChatListItem = ({ chat, currentUserId, onClick }) => {
         lastMessage.sender._id === currentUserId
           ? "You"
           : lastMessage.sender.name
-      }: ${lastMessage.content}`;
+      }: 🔒 Encrypted message`;
     }
 
-    return lastMessage.content;
+    return "🔒 Encrypted message";
   };
 
   return (

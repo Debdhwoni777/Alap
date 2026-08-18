@@ -216,42 +216,22 @@ If you have ideas, improvements, or bug fixes, feel free to open an issue or sub
 
 ## Debdhwoni Mondal
 
-**Full-Stack Web Developer | MERN Stack Enthusiast**
+**Full Stack MERN Developer**
 
 📍 West Bengal, India 🇮🇳
 
-Passionate about building modern, scalable, and user-friendly web applications. I enjoy creating full-stack projects with clean architecture, responsive UI, and real-time features while continuously learning new technologies.
+### Skills
 
-### 💻 Tech Stack
-
-- ⚛️ React.js
-- ⚡ Vite
-- 🎨 Tailwind CSS
-- 🟢 Node.js
-- 🚀 Express.js
-- 🍃 MongoDB
-- 🔌 Socket.IO
-- 🔑 JWT Authentication
-- ☁️ Cloudinary
-- 📦 Zustand
-- 🔄 REST APIs
-- 🛠 Git & GitHub
-
-### 🌱 Currently Learning
-
-- Advanced MERN Architecture
-- System Design
-- Web Security
-- Performance Optimization
-- Docker & Deployment
-
-### 📫 Connect with Me
-
-- **GitHub:** https://github.com/Debdhwoni777
+- MERN Stack
+- React.js
+- Node.js
+- Express.js
+- MongoDB
+- Socket.IO
+- Tailwind CSS
+- REST APIs
 
 ---
-
-> *"Learning by building real-world projects, one commit at a time."* 🚀
 
 # ⭐ Support
 
@@ -274,3 +254,29 @@ This project is licensed under the MIT License.
 *"Building modern web applications, one project at a time."*
 
 </div>
+
+## Alap E2EE
+
+This version adds browser-side end-to-end encryption for chat text and images using the Web Crypto API.
+
+- Each account generates an ECDH P-256 key pair locally.
+- The private key is stored in the browser's IndexedDB and never sent to the backend.
+- The public key is uploaded to the backend so recipients can encrypt messages for each participant.
+- Messages and images are encrypted in the browser with AES-256-GCM derived from ECDH.
+- MongoDB receives ciphertext/envelopes rather than plaintext.
+- Socket.IO transports encrypted message objects only.
+
+### Important security limitation
+
+This is an application-level E2EE implementation, not a Signal/WhatsApp-grade audited protocol. The backend still sees metadata such as account IDs, chat IDs and timestamps, and a malicious server could attempt a public-key substitution (MITM) unless users verify key fingerprints out of band. For a production messenger, use an audited protocol/library and add key verification, rotation, multi-device key management and recovery.
+
+### Testing
+
+1. Start the backend and frontend normally.
+2. Create/login as User A in one browser/profile.
+3. Create/login as User B in another browser/profile.
+4. Start a chat and send text and an image.
+5. Inspect MongoDB: message `content`/`image` should be encrypted envelopes, not readable plaintext.
+6. The recipient browser decrypts the message locally.
+
+If browser storage is cleared, the local private key is lost and previously encrypted messages for that device cannot be recovered.

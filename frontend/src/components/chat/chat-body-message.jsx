@@ -5,6 +5,94 @@ import AvatarWithBadge from "../avatar-with-badge";
 import { formatChatTime } from "@/lib/helper";
 import { Button } from "../ui/button";
 import { ReplyIcon } from "lucide-react";
+import { useEffect, useState } from "react";
+import { decryptEnvelopeForUser, decryptImageEnvelopeForUser } from "@/lib/e2ee";
+
+const DecryptedPayload = ({ message, userId }) => {
+  const [content, setContent] = useState("");
+  const [image, setImage] = useState(null);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+
+    const decrypt = async () => {
+      if (message.status === "sending...") {
+        setContent(message.content || "");
+        setImage(message.image || null);
+        return;
+      }
+
+      try {
+        if (message.content) {
+          const value = await decryptEnvelopeForUser(userId, message.content);
+          if (active) setContent(value);
+        } else {
+          setContent("");
+        }
+
+        if (message.image) {
+          const value = await decryptImageEnvelopeForUser(userId, message.image);
+          if (active) setImage(value);
+        } else {
+          setImage(null);
+        }
+      } catch (error) {
+        console.error("Message decryption failed:", error);
+        if (active) {
+          setFailed(true);
+          setContent("");
+          setImage(null);
+        }
+      }
+    };
+
+    decrypt();
+    return () => {
+      active = false;
+    };
+  }, [message._id, message.content, message.image, message.status, userId]);
+
+  if (failed) {
+    return <p className="text-muted-foreground">🔒 Unable to decrypt this message</p>;
+  }
+
+  return (
+    <>
+      {image && (
+        <img
+          src={image}
+          alt="Encrypted message"
+          className="max-w-xs rounded-lg"
+        />
+      )}
+      {content && <p>{content}</p>}
+    </>
+  );
+};
+
+
+const DecryptedReplyPreview = ({ replyTo, userId }) => {
+  const [text, setText] = useState("");
+  useEffect(() => {
+    let active = true;
+    (async () => {
+      try {
+        if (replyTo?.content) {
+          const value = await decryptEnvelopeForUser(userId, replyTo.content);
+          if (active) setText(value);
+        } else if (replyTo?.image) {
+          setText("📷 Photo");
+        }
+      } catch {
+        if (active) setText("🔒 Encrypted message");
+      }
+    })();
+    return () => { active = false; };
+  }, [replyTo?._id, replyTo?.content, replyTo?.image, userId]);
+
+  return <>{text || "🔒 Encrypted message"}</>;
+};
 
 const ChatMessageBody = memo(({ message, onReply }) => {
   const { user } = useAuth();
@@ -76,21 +164,12 @@ const ChatMessageBody = memo(({ message, onReply }) => {
                 <h5 className="font-medium">{replySenderName}</h5>
 
                 <p className="max-w-[250px] truncate font-normal text-muted-foreground">
-                  {message.replyTo.content ||
-                    (message.replyTo.image ? "📷 Photo" : "")}
-                </p>
+                <DecryptedReplyPreview replyTo={message.replyTo} userId={userId} />
+              </p>
               </div>
             )}
 
-            {message.image && (
-              <img
-                src={message.image}
-                alt="Message"
-                className="max-w-xs rounded-lg"
-              />
-            )}
-
-            {message.content && <p>{message.content}</p>}
+            <DecryptedPayload message={message} userId={userId} />
           </div>
 
           {/* Reply Button */}

@@ -8,12 +8,35 @@ const messageSchema = new mongoose.Schema(
       required: true,
     },
 
+    // Ciphertext only. The server never receives plaintext.
     content: {
       type: String,
+      default: null,
+    },
+
+    contentIv: {
+      type: String,
+      default: null,
     },
 
     image: {
       type: String,
+      default: null,
+    },
+
+    imageIv: {
+      type: String,
+      default: null,
+    },
+
+    imageMime: {
+      type: String,
+      default: null,
+    },
+
+    senderPublicKey: {
+      type: Object,
+      default: null,
     },
 
     sender: {

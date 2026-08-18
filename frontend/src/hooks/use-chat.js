@@ -3,6 +3,7 @@ import { API } from "@/lib/axios-client";
 import { toast } from "sonner";
 import { useAuth } from "./use-auth";
 import { generateUUID } from "@/lib/helper";
+import { encryptForRecipients, encryptImageForRecipients, getStoredKeys } from "@/lib/e2ee";
 
 export const useChat = create((set, get) => ({
   chats: [],
@@ -105,10 +106,29 @@ export const useChat = create((set, get) => ({
     });
 
     try {
+      const activeChat = get().singleChat?.chat;
+      const participants = activeChat?.participants || [];
+
+      if (!participants.length) {
+        throw new Error("Chat participants are unavailable");
+      }
+
+      const encryptedContent = content?.trim()
+        ? await encryptForRecipients(user._id, participants, content.trim())
+        : undefined;
+
+      const encryptedImage = image
+        ? await encryptImageForRecipients(user._id, participants, image)
+        : undefined;
+
       const { data } = await API.post("/chat/message/send", {
         chatId,
-        content,
-        image,
+        content: encryptedContent,
+        image: encryptedImage || undefined,
+        contentIv: "envelope-v1",
+        imageIv: encryptedImage ? "envelope-v1" : undefined,
+        imageMime: "application/octet-stream",
+        senderPublicKey: (await getStoredKeys(user._id)).publicJwk,
         replyToId: replyTo?._id,
       });
       const { userMessage } = data;

@@ -7,7 +7,7 @@ export const findByIdUserService = async (userId) => {
 export const getUsersService = async (userId) => {
   const users = await UserModel.find({
     _id: { $ne: userId },
-  }).select("-password");
+  }).select("-password -__v");
 
   return users;
 }; 

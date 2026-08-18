@@ -25,6 +25,12 @@ const userSchema = new mongoose.Schema(
       type: String,
       default: null,
     },
+
+    // Public E2EE key. The corresponding private key never leaves the user device.
+    e2eePublicKey: {
+      type: Object,
+      default: null,
+    },
   },
   {
     timestamps: true,

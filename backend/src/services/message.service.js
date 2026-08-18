@@ -10,17 +10,28 @@ import {
 } from "../lib/socket.js";
 
 export const sendMessageService = async (userId, body) => {
-  const { chatId, content, image, replyToId } = body;
+  const {
+    chatId,
+    content,
+    contentIv,
+    image,
+    imageIv,
+    imageMime,
+    senderPublicKey,
+    replyToId,
+  } = body;
 
   const chat = await ChatModel.findOne({
     _id: chatId,
-    participants: {
-      $in: [userId],
-    },
+    participants: { $in: [userId] },
   });
 
   if (!chat) {
     throw new BadRequestException("Chat not found or unauthorized");
+  }
+
+  if (!senderPublicKey) {
+    throw new BadRequestException("Missing E2EE sender public key");
   }
 
   if (replyToId) {
@@ -34,29 +45,31 @@ export const sendMessageService = async (userId, body) => {
     }
   }
 
-  let imageUrl;
-
-  if (image) {
-    const uploadRes = await cloudinary.uploader.upload(image);
-    imageUrl = uploadRes.secure_url;
-  }
+  // Encrypted image data stays ciphertext-only. It is stored as an envelope.
+  // For production, this can be moved to encrypted object storage.
+  const imageUrl = image || null;
 
   const newMessage = await MessageModel.create({
     chatId,
     sender: userId,
-    content,
+    content: content || null,
+    contentIv: contentIv || null,
     image: imageUrl,
+    imageIv: imageIv || null,
+    imageMime: imageMime || null,
+    senderPublicKey,
     replyTo: replyToId || null,
   });
 
   await newMessage.populate([
-    { path: "sender", select: "name avatar" },
+    { path: "sender", select: "name avatar e2eePublicKey" },
     {
       path: "replyTo",
-      select: "content image sender",
+      select:
+        "content contentIv image imageIv imageMime sender senderPublicKey createdAt",
       populate: {
         path: "sender",
-        select: "name avatar",
+        select: "name avatar e2eePublicKey",
       },
     },
   ]);
@@ -64,10 +77,7 @@ export const sendMessageService = async (userId, body) => {
   chat.lastMessage = newMessage._id;
   await chat.save();
 
-  // Emit new message to chat room
   emitNewMessageToChatRoom(userId, chatId, newMessage);
-
-  // Emit updated last message to all participants
   const allParticipantIds = chat.participants.map((id) => id.toString());
   emitLastMessageToParticipants(allParticipantIds, chatId, newMessage);
 

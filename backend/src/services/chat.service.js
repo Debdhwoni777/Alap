@@ -33,7 +33,7 @@ export const createChatService = async (userId, body) => {
         $all: allParticipantIds,
         $size: 2,
       },
-    }).populate("participants", "name avatar");
+    }).populate("participants", "name avatar e2eePublicKey");
 
     if (existingChat) {
       return existingChat;
@@ -49,7 +49,7 @@ export const createChatService = async (userId, body) => {
   // Populate participants
   const populatedChat = await chat?.populate(
     "participants",
-    "name avatar isAI"
+    "name avatar isAI e2eePublicKey"
   );
 
   const participantIdStrings = populatedChat?.participants?.map((participant) =>
@@ -68,7 +68,7 @@ export const getUserChatsService = async (userId) => {
       $in: [userId],
     },
   })
-    .populate("participants", "name avatar")
+    .populate("participants", "name avatar e2eePublicKey")
     .populate({
       path: "lastMessage",
       populate: {
@@ -87,7 +87,7 @@ export const getSingleChatService = async (chatId, userId) => {
     participants: {
       $in: [userId],
     },
-  }).populate("participants", "name avatar");
+  }).populate("participants", "name avatar e2eePublicKey");
 
   if (!chat) {
     throw new BadRequestException(
@@ -99,7 +99,7 @@ export const getSingleChatService = async (chatId, userId) => {
     .populate("sender", "name avatar")
     .populate({
       path: "replyTo",
-      select: "content image sender",
+      select: "content contentIv image imageIv imageMime sender senderPublicKey createdAt",
       populate: {
         path: "sender",
         select: "name avatar",

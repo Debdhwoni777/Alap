@@ -3,8 +3,20 @@ import { toast } from "sonner";
 import { create } from "zustand";
 // import { persist } from "zustand/middleware";
 import { useSocket } from "./use-socket";
+import { initializeE2EE } from "@/lib/e2ee";
 
 // Without Persist
+const setupE2EE = async (user) => {
+  if (!user?._id) return;
+  try {
+    const publicKey = await initializeE2EE(user._id, user.e2eePublicKey);
+    await API.post("/user/e2ee/public-key", { publicKey });
+  } catch (error) {
+    console.error("E2EE initialization failed:", error);
+    toast.error("Secure messaging could not be initialized on this device.");
+  }
+};
+
 export const useAuth = create((set) => ({
   user: null,
   isSigningUp: false,
@@ -18,6 +30,7 @@ export const useAuth = create((set) => ({
       const response = await API.post("/auth/register", data);
 
       set({ user: response.data.user });
+      await setupE2EE(response.data.user);
       useSocket.getState().connectSocket();
 
       toast.success("Register successfully");
@@ -35,6 +48,7 @@ export const useAuth = create((set) => ({
       const response = await API.post("/auth/login", data);
 
       set({ user: response.data.user });
+      await setupE2EE(response.data.user);
       useSocket.getState().connectSocket();
 
       toast.success("Login successfully");
@@ -65,6 +79,7 @@ export const useAuth = create((set) => ({
       const response = await API.get("/auth/status");
 
       set({ user: response.data.user });
+      await setupE2EE(response.data.user);
       useSocket.getState().connectSocket();
     } catch (err) {
       toast.error(err.response?.data?.message || "Authentication failed");
